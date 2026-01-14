@@ -1,0 +1,98 @@
+Today, I studied the evolution of Artificial Intelligence and the architecture of AI agents, including how to create a basic AI agent using an LLM and tools.
+
+1️⃣ Evolution of AI
+
+Artificial Intelligence (1956):
+The field of AI officially began in 1956, focusing on building machines that simulate human intelligence.
+
+Machine Learning (ML):
+ML allows systems to learn from data by identifying patterns instead of being explicitly programmed.
+
+Deep Learning (2000s):
+A subset of ML that uses neural networks with multiple layers to learn complex representations.
+
+GANs (Generative Adversarial Networks):
+A deep learning architecture consisting of a Generator and a Discriminator that compete to generate realistic data.
+
+2️⃣ NLP, Generative AI, and LLMs
+
+Natural Language Processing (NLP):
+Enables machines to understand, interpret, and generate human language.
+
+Generative AI:
+Generates new content (text, images, code) based on training data.
+
+Large Language Models (LLMs):
+LLMs are pre-trained transformer-based models trained on massive datasets.
+
+Transformer Architecture:
+Uses attention mechanisms to process and generate text efficiently.
+
+GPT (Generative Pre-trained Transformer):
+ChatGPT is a GPT-based pre-trained language model.
+
+3️⃣ Running LLMs
+
+Local Execution:
+Use Ollama to run LLMs locally.
+
+Cloud Execution:
+Use Amazon Bedrock to access managed foundation models on AWS.
+
+4️⃣ AI Agents – Concept
+
+An AI agent is a program that:
+
+Has access to an LLM
+
+Can use tools to perform actions
+
+Can reason and act based on user input
+
+Common AI agent frameworks:
+
+Strands
+
+LangChain
+
+CrewAI
+
+5️⃣ Creating an AI Agent using Strands
+Installation
+pip install strands
+
+code:
+
+Basic AI Agent (LLM-only)
+from strands import Agent
+
+agent = Agent()
+
+response = agent("How are you?")
+print(response)
+
+6️⃣ AI Agent with Tool Access (HTTP Requests)
+
+To enable real-time actions like fetching weather or time, the agent must be given tool access.
+
+Import HTTP Tool
+from strands import Agent
+from strands.tools import HTTPRequest
+
+code:
+
+agent = Agent(
+    tools=[HTTPRequest()]
+)
+response = agent(
+    "What is the current time and weather in Bilur right now? "
+    "Use a free public weather API."
+)
+
+print(response)
+
+
+Conclusion
+
+This session helped me understand both the theoretical foundation and practical implementation of AI agents. Though basic, this is a strong starting point, and I am building my understanding step by step.
+
